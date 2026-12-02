@@ -1,0 +1,16 @@
+CCUltr Display SC / CCUltr Display TC
+
+These are renamed Semibold subsets of Noto Serif CJK SC and TC, respectively.
+They contain the Chinese characters used in CCUltr's home page hero. The
+original font copyright is retained in both WOFF2 files.
+
+© 2017-2024 Adobe (http://www.adobe.com/).
+Licensed under the SIL Open Font License, Version 1.1; see ccultr-fonts-OFL.txt.
+
+Source: https://github.com/notofonts/noto-cjk/releases/tag/Serif2.003
+Pinned revision: 9b0f1436e455d902de067a2501422e5dc71ad16b
+  Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-SemiBold.otf
+  Serif/OTF/TraditionalChinese/NotoSerifCJKtc-SemiBold.otf
+  Serif/LICENSE
+
+Regeneration and offline verification: scripts/subset-ccultr-fonts.py

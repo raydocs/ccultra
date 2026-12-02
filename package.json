@@ -1,0 +1,16 @@
+{
+  "name": "ccultra-frontends",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/demo.mjs",
+    "preview": "node scripts/preview.mjs",
+    "preview:catalog": "node scripts/preview-catalog.mjs",
+    "render:share-cards": "node scripts/render-share-cards.mjs",
+    "review:first-fold": "node scripts/render-first-fold-review.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,353 @@
+.console-preview {
+  --console-radius: .625rem;
+  --console-surface: var(--surface);
+  --console-tone: var(--surface);
+  --console-tone: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --console-skin: var(--surface);
+  --console-skin: color-mix(in srgb, var(--text) 3%, var(--surface));
+  padding-block: clamp(1.5rem, 3.6vw, 3.25rem) clamp(3rem, 7vw, 6rem);
+}
+
+.theme-ccultr .console-preview {
+  --console-radius: .2rem;
+  --console-display: "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, Georgia, serif;
+}
+
+:root[lang="zh-Hant"] .theme-ccultr .console-preview {
+  --console-display: "Iowan Old Style", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", PMingLiU, Georgia, serif;
+}
+
+.theme-claudcc .console-preview {
+  --console-radius: 1.15rem;
+}
+
+.console-preview__intro {
+  margin-block-end: clamp(1.2rem, 2.9vw, 2.35rem);
+}
+
+.console-preview__intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .75rem;
+}
+
+.console-preview__sample {
+  padding: .14em .56em;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--console-radius) * .7);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 650;
+}
+
+.console-preview__back {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 2.75rem;
+  color: var(--text);
+  font-size: .875rem;
+  text-underline-offset: .24em;
+}
+
+.console-preview__back:hover {
+  text-decoration: underline;
+}
+
+.console-preview__back svg {
+  inline-size: .9rem;
+  block-size: .9rem;
+  rotate: 180deg;
+}
+
+.console-preview__intro h1 {
+  margin-block: .38rem .6rem;
+  font-size: clamp(1.9rem, 3.7vw, 3.2rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.theme-ccultr .console-preview :is(h1,.console-preview__panel--primary h2) {
+  font-family: var(--console-display);
+}
+
+.console-preview__intro > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(.9rem, 1.45vw, 1rem);
+  line-height: 1.7;
+}
+
+.console-preview__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .9rem;
+  align-items: start;
+}
+
+.console-preview__nav {
+  min-inline-size: 0;
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--console-radius);
+  background: var(--console-surface);
+}
+
+.console-preview__workspace {
+  display: none;
+}
+
+.console-preview__workspace > svg {
+  flex: none;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--console-radius) * .8);
+  background: var(--console-tone);
+}
+
+.console-preview__workspace span {
+  display: grid;
+  min-inline-size: 0;
+  gap: .15rem;
+}
+
+.console-preview__workspace strong {
+  font-size: .9rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.console-preview__workspace small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: .725rem;
+  overflow-wrap: anywhere;
+}
+
+.console-preview__nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.console-preview--account .console-preview__nav ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.console-preview__nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-block-size: 3.45rem;
+  gap: .28rem;
+  padding: .4rem .2rem;
+  border-radius: calc(var(--console-radius) * .65);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.console-preview__nav a svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.console-preview__nav a:hover,
+.console-preview__nav a:focus-visible {
+  background: var(--console-tone);
+}
+
+:is(
+  .console-preview__nav a[aria-current="location"],
+  :root:not(:has(:target)) .console-preview__nav li:first-child a,
+  .console-preview:has(#keys:target) .console-preview__nav a[href="#keys"],
+  .console-preview:has(#usage:target) .console-preview__nav a[href="#usage"],
+  .console-preview:has(#billing:target) .console-preview__nav a[href="#billing"],
+  .console-preview:has(#plans:target) .console-preview__nav a[href="#plans"],
+  .console-preview:has(#orders:target) .console-preview__nav a[href="#orders"],
+  .console-preview:has(#devices:target) .console-preview__nav a[href="#devices"],
+  .console-preview:has(#help:target) .console-preview__nav a[href="#help"]
+) {
+  background: var(--console-tone);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.console-preview__content {
+  min-inline-size: 0;
+}
+
+.console-preview__action > svg {
+  flex: none;
+  inline-size: .9rem;
+  block-size: .9rem;
+}
+
+.console-preview__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .9rem;
+  margin-block-start: .9rem;
+}
+
+.console-preview__panel {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--console-radius);
+  background: var(--console-surface);
+  scroll-margin-block-start: .5rem;
+}
+
+.console-preview__panel:target {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.console-preview__panel-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 3.5rem;
+  padding: .55rem 1rem;
+  border-block-end: 1px solid var(--line);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--console-skin);
+}
+
+.console-preview__panel-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--console-radius) * .7);
+  background: var(--console-surface);
+}
+
+.console-preview__panel-icon svg {
+  inline-size: .9rem;
+  block-size: .9rem;
+}
+
+.console-preview__panel-header h2 {
+  margin: 0;
+  font-size: .935rem;
+  font-weight: 700;
+}
+
+.console-preview__back-to-sections { display: none; }
+
+@media (width < 61rem) {
+  .console-preview__panel:target .console-preview__panel-header { flex-wrap: wrap; }
+  .console-preview__panel:target .console-preview__back-to-sections {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+    color: var(--accent);
+    font-size: .875rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+    overflow-wrap: anywhere;
+  }
+}
+
+.console-preview__panel--primary .console-preview__panel-header {
+  background: var(--console-tone);
+}
+
+.console-preview__panel--primary .console-preview__panel-header h2 {
+  font-size: 1.12rem;
+}
+
+.console-preview__panel-content {
+  padding: 1.22rem;
+}
+
+.console-preview__panel-content > :is(strong, [data-order-preview-selection]) {
+  display: block;
+  margin-block-end: .4rem;
+  font-size: .97rem;
+}
+
+.console-preview__panel-content > p {
+  margin-block: 0;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.console-preview__panel-content > .console-preview__action {
+  margin-block-start: 1.05rem;
+}
+
+@media (min-width: 41rem) {
+  .console-preview__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 61rem) {
+  .console-preview__shell {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .console-preview__nav {
+    position: sticky;
+    inset-block-start: calc(var(--header-size, 4.5rem) + .9rem);
+    padding: .65rem;
+  }
+
+  .console-preview__workspace {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-block-end: .65rem;
+    padding: .65rem .55rem 1rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .console-preview__nav ul,
+  .console-preview--account .console-preview__nav ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .console-preview__nav a {
+    flex-direction: row;
+    justify-content: start;
+    gap: .6rem;
+    min-block-size: 2.75rem;
+    padding: .45rem .6rem;
+    text-align: start;
+    font-size: .875rem;
+  }
+}
+
+@media (min-width: 76rem) {
+  .console-preview--account .console-preview__panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .console-preview__panel-header,
+  .console-preview__panel-content {
+    padding-inline: 1.25rem;
+  }
+}
+
+

@@ -1,0 +1,155 @@
+.console-preview__panel:has(> .console-preview__panel-content > .console-ccultr-rights) > .console-preview__panel-header {
+  border-block-end-color: var(--accent);
+}
+
+.console-preview__panel-content:has(> .console-ccultr-rights) {
+  background: #fcf4e7;
+  border-end-start-radius: var(--console-radius);
+  border-end-end-radius: var(--console-radius);
+}
+
+.console-ccultr-rights {
+  --rights-ink: #282019;
+  --rights-muted: #645245;
+  --rights-rule: #d8c5af;
+  --rights-serif: "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, Georgia, serif;
+  container: ccultr-rights / inline-size;
+  min-inline-size: 0;
+  color: var(--rights-ink);
+  overflow-wrap: break-word;
+}
+
+:root[lang="zh-Hant"] .console-ccultr-rights {
+  --rights-serif: "Iowan Old Style", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", PMingLiU, "Songti SC", Georgia, serif;
+}
+
+.console-ccultr-rights__note {
+  margin-block: 0 .85rem;
+  color: var(--rights-muted);
+  font-size: .86rem;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.console-ccultr-rights__table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.console-ccultr-rights__table caption {
+  margin-block-end: .42rem;
+  text-align: start;
+  color: var(--rights-muted);
+  font-size: .87rem;
+  font-weight: 650;
+}
+
+.console-ccultr-rights__table :is(th, td) {
+  padding: .63rem .57rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.console-ccultr-rights__table th {
+  border-block: 1px solid var(--rights-rule);
+  background: #eee0ce;
+  font: 650 clamp(1.08rem, .94rem + .55vw, 1.42rem)/1.27 var(--rights-serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.console-ccultr-rights__table td {
+  border-block-end: 1px solid var(--rights-rule);
+  background: #fffaf1;
+  font-size: .92rem;
+  line-height: 1.52;
+}
+
+.console-ccultr-rights__table :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--rights-rule);
+}
+
+.console-ccultr-rights__terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .52rem .9rem;
+  margin: .8rem 0 0;
+}
+
+.console-ccultr-rights__terms > div { min-inline-size: 0; }
+.console-ccultr-rights__terms dt {
+  font-size: .85rem;
+  font-weight: 680;
+}
+
+.console-ccultr-rights__terms dd {
+  margin: .1rem 0 0;
+  color: var(--rights-muted);
+  font-size: .86rem;
+  line-height: 1.56;
+}
+
+@container ccultr-rights (min-width: 25rem) {
+  .console-ccultr-rights__terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.console-ccultr-rights__action {
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  margin-block-start: .88rem;
+  padding-inline: .84rem;
+  padding-inline: min(.84rem, 5cqi);
+  overflow-wrap: anywhere;
+}
+
+.console-ccultr-order-receipt {
+  container: ccultr-order-receipt / inline-size;
+  margin-block-start: .9rem;
+}
+
+.console-ccultr-order-receipt ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+  counter-reset: receipt-step;
+}
+
+.console-ccultr-order-receipt li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .22rem .65rem;
+  padding: .55rem .12rem;
+  font-size: .85rem;
+  line-height: 1.44;
+  overflow-wrap: anywhere;
+  counter-increment: receipt-step;
+}
+
+.console-ccultr-order-receipt li + li { border-block-start: 1px solid var(--line); }
+
+.console-ccultr-order-receipt li::before {
+  content: counter(receipt-step, decimal-leading-zero);
+  color: var(--accent);
+  font: 650 .76em/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@container ccultr-order-receipt (inline-size >= 17rem) {
+  .console-ccultr-order-receipt ol { display: flex; }
+  .console-ccultr-order-receipt li {
+    flex: 1 1 max-content;
+    min-inline-size: 0;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: .5rem;
+  }
+  .console-ccultr-order-receipt li + li {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+}
